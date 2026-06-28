@@ -1,0 +1,156 @@
+﻿@model IEnumerable<StudentDetails>
+
+@{
+    ViewData["Title"] = "Student List";
+    int sl = 1;
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="card shadow-lg border-0">
+
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+
+            <h4 class="mb-0">
+                Student Admission Report
+            </h4>
+
+            <a asp-action="RegistrationForm" class="btn btn-light btn-sm">
+                <i class="bi bi-plus-circle"></i> Add New Student
+            </a>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover table-striped align-middle">
+
+                    <thead class="table-dark text-center">
+
+                        <tr>
+
+                            <th>Sl.</th>
+                            <th>Photo</th>
+                            <th>Name</th>
+                            <th>Mobile</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Branch</th>
+                            <th>State</th>
+                            <th>District</th>
+                            <th>10th %</th>
+                            <th>12th %</th>
+                            <th>Graduation %</th>
+                            <th width="150">Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+
+                                    <td class="text-center">@sl</td>
+
+                                    <td class="text-center">
+
+                                        @if (!string.IsNullOrEmpty(item.PassportPhoto))
+                                        {
+                                            <img src="~/Uploads/@item.PassportPhoto"
+                                                 width="55"
+                                                 height="55"
+                                                 class="rounded-circle border"
+                                                 style="object-fit:cover;" />
+                                        }
+                                        else
+                                        {
+                                            <img src="~/images/no-image.png"
+                                                 width="55"
+                                                 height="55"
+                                                 class="rounded-circle border" />
+                                        }
+
+                                    </td>
+
+                                    <td>
+                                        @item.FirstName
+                                        @item.MiddleName
+                                        @item.LastName
+                                    </td>
+
+                                    <td>@item.Mobile</td>
+
+                                    <td>@item.Email</td>
+
+                                    <td>@item.Course.CourseName</td>
+
+                                    <td>@item.Branch.BranchName</td>
+
+                                    <td>@item.State.StateName</td>
+
+                                    <td>@item.District.DistrictName</td>
+
+                                    <td class="text-center">@item.TenthMarks</td>
+
+                                    <td class="text-center">@item.TwelfthMarks</td>
+
+                                    <td class="text-center">
+                                        @(item.GraduationMarks ?? 0)
+                                    </td>
+
+                                    <td class="text-center">
+
+                                        <a asp-action="Details"
+                                           asp-route-id="@item.StudentId"
+                                           class="btn btn-info btn-sm">
+
+                                            View
+
+                                        </a>
+
+                                        <a asp-action="Edit"
+                                           asp-route-id="@item.StudentId"
+                                           class="btn btn-warning btn-sm">
+
+                                            Edit
+
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+                                sl++;
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+
+                                <td colspan="13" class="text-center text-danger">
+
+                                    No Records Found
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
